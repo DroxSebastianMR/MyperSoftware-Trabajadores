@@ -1,0 +1,56 @@
+﻿@model MyperSoftware.Data.Models.Trabajadores
+
+<form id="formEditar" asp-action="EditModal" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">Nombres</label>
+            <input asp-for="Nombres" class="form-control" />
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Apellidos</label>
+            <input asp-for="Apellidos" class="form-control" />
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Tipo Documento</label>
+            <input asp-for="TipoDocumento" class="form-control" />
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Número Documento</label>
+            <input asp-for="NumeroDocumento" class="form-control" />
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Sexo</label>
+            <select asp-for="Sexo" class="form-select">
+                <option>Masculino</option>
+                <option>Femenino</option>
+            </select>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Fecha de Nacimiento</label>
+            <input asp-for="FechaNacimiento" type="date" class="form-control" />
+        </div>
+        <div class="col-md-12">
+            <label class="form-label">Dirección</label>
+            <input asp-for="Direccion" class="form-control" />
+        </div>
+    </div>
+    <div class="mt-4 text-end">
+        <button type="submit" class="btn btn-primario"><i class="bi bi-save"></i> Guardar Cambios</button>
+    </div>
+</form>
+
+<script>
+    $("#formEditar").submit(function (e) {
+        e.preventDefault();
+        $.ajax({
+            url: '/Trabajadores/EditModal',
+            type: 'POST',
+            data: $(this).serialize(),
+            success: function (data) {
+                if (data.success) location.reload();
+                else $("#contenidoModalEditar").html(data); // si hay validación, recarga el modal
+            }
+        });
+    });
+</script>

@@ -1,0 +1,77 @@
+﻿.btn-primario, .btn-acento, .btn-danger {
+    font-weight: 600;
+    border: none;
+    transition: all 0.2s ease;
+    border-radius: var(--radius);
+}
+
+.btn-primario {
+    background-color: var(--color-primario);
+    color: var(--color-blanco);
+}
+
+    .btn-primario:hover {
+        background-color: var(--color-terciario);
+        transform: scale(1.02);
+    }
+
+.btn-acento {
+    background-color: var(--color-acento);
+    color: var(--color-blanco);
+}
+
+    .btn-acento:hover {
+        background-color: var(--color-secundario);
+    }
+
+.btn-danger {
+    background-color: var(--color-rojo);
+    color: var(--color-blanco);
+}
+
+    .btn-danger:hover {
+        background-color: #b92b39;
+    }
+
+.table thead {
+    background-color: var(--color-primario);
+    color: var(--color-blanco);
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(39, 164, 242, 0.1);
+}
+
+.fila-masculino {
+    background-color: rgba(39, 127, 242, 0.08);
+}
+
+.fila-femenino {
+    background-color: rgba(242, 164, 27, 0.1);
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--color-terciario);
+    box-shadow: 0 0 0 0.2rem rgba(39, 164, 242, 0.25);
+}
+
+.alert-success {
+    border-left: 4px solid var(--color-terciario);
+}
+
+.foto-mini {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--color-terciario);
+}
+
+.foto-preview {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--color-acento);
+    background-color: #f1f3f5;
+}

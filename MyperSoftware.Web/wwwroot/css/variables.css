@@ -1,0 +1,17 @@
+﻿:root {
+    --color-primario: #277FF2;
+    --color-secundario: #2793F2;
+    --color-terciario: #27A4F2;
+    --color-acento: #27B9F2;
+    --color-rojo: #E63946;
+    --color-blanco: #fff;
+    --color-gris-claro: #f8f9fa;
+    --color-texto: #333;
+    --radius: 0.5rem;
+}
+
+body {
+    background-color: var(--color-gris-claro);
+    font-family: "Segoe UI", Roboto, sans-serif;
+    color: var(--color-texto);
+}

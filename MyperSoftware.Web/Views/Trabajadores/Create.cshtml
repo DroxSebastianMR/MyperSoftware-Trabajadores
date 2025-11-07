@@ -1,0 +1,175 @@
+﻿@model MyperSoftware.Data.Models.Trabajadores
+@{
+    ViewData["Title"] = "Registrar Trabajador";
+}
+
+<style>
+    :root {
+        --color-primario: #277FF2;
+        --color-secundario: #2793F2;
+        --color-terciario: #27A4F2;
+        --color-acento: #27B9F2;
+        --color-blanco: #fff;
+    }
+
+    .card-header {
+        background: linear-gradient(90deg, var(--color-primario), var(--color-acento));
+        color: var(--color-blanco);
+    }
+
+    label {
+        font-weight: 600;
+        color: #333;
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: var(--color-terciario);
+        box-shadow: 0 0 0 0.2rem rgba(39, 164, 242, 0.25);
+    }
+
+    .foto-preview {
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid var(--color-acento);
+        background-color: #f1f3f5;
+        display: block;
+        margin: 0 auto 10px auto;
+    }
+
+    .upload-container {
+        text-align: center;
+    }
+
+    .btn-subir {
+        background-color: var(--color-primario);
+        color: var(--color-blanco);
+        font-weight: 600;
+        border: none;
+        transition: 0.2s ease;
+    }
+
+        .btn-subir:hover {
+            background-color: var(--color-terciario);
+        }
+
+    .btn-primario {
+        background-color: var(--color-primario);
+        color: var(--color-blanco);
+        font-weight: 600;
+        border: none;
+        transition: 0.2s ease;
+    }
+
+        .btn-primario:hover {
+            background-color: var(--color-terciario);
+            transform: scale(1.02);
+        }
+</style>
+
+<div class="container mt-5">
+    <div class="card shadow border-0">
+        <div class="card-header d-flex align-items-center">
+            <i class="bi bi-person-plus-fill me-2 fs-4"></i>
+            <h4 class="mb-0">Registrar Trabajador</h4>
+        </div>
+
+        <div class="card-body">
+            <form asp-action="Create" method="post" enctype="multipart/form-data" novalidate>
+                <div class="row g-4 align-items-center">
+
+                    <!-- Sección de Foto -->
+                    <div class="col-md-4 upload-container">
+                        <img id="fotoPreview" src="~/images/default-user.png" class="foto-preview" />
+                        <label class="btn btn-subir mt-2">
+                            <i class="bi bi-upload"></i> Subir Foto
+                            <input type="file" name="FotoFile" accept="image/*" class="d-none" onchange="mostrarPreview(this)" />
+                        </label>
+                        <small class="text-muted d-block">Formatos: JPG, PNG, JPEG</small>
+                    </div>
+
+                    <!-- Campos del formulario -->
+                    <div class="col-md-8">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Nombres</label>
+                                <input asp-for="Nombres" class="form-control" placeholder="Ingrese los nombres" />
+                                <span asp-validation-for="Nombres" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Apellidos</label>
+                                <input asp-for="Apellidos" class="form-control" placeholder="Ingrese los apellidos" />
+                                <span asp-validation-for="Apellidos" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Tipo de Documento</label>
+                                <select asp-for="TipoDocumento" class="form-select">
+                                    <option value="">-- Seleccione --</option>
+                                    <option value="DNI">DNI</option>
+                                    <option value="Pasaporte">Pasaporte</option>
+                                    <option value="Carnet Extranjería">Carnet Extranjería</option>
+                                </select>
+                                <span asp-validation-for="TipoDocumento" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Número de Documento</label>
+                                <input asp-for="NumeroDocumento" class="form-control" placeholder="Ej. 12345678" />
+                                <span asp-validation-for="NumeroDocumento" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Sexo</label>
+                                <select asp-for="Sexo" class="form-select">
+                                    <option value="">-- Seleccione --</option>
+                                    <option value="Masculino">Masculino</option>
+                                    <option value="Femenino">Femenino</option>
+                                </select>
+                                <span asp-validation-for="Sexo" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Fecha de Nacimiento</label>
+                                <input asp-for="FechaNacimiento" type="date" class="form-control" />
+                                <span asp-validation-for="FechaNacimiento" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-12">
+                                <label class="form-label">Dirección</label>
+                                <input asp-for="Direccion" class="form-control" placeholder="Ingrese la dirección" />
+                                <span asp-validation-for="Direccion" class="text-danger small"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left"></i> Volver
+                    </a>
+                    <button type="submit" class="btn btn-primario">
+                        <i class="bi bi-check-circle"></i> Guardar Trabajador
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function mostrarPreview(input) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    document.getElementById('fotoPreview').src = e.target.result;
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+}
